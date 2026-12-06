@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-KTB1h2vdR6PaBYFu6jgPBo10PwYsAS57Na2hE5YJ3xo='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-UdUjSYpUU7iRpXW4v/JENy4xujb0JxfB13tnpHclaec='">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Franklin Media | Cinematic promo videos &amp; images for independent businesses</title>
 <meta name="description" content="Ask Franklin Media makes cinematic promotional videos and images for small, independent UK businesses, built around your own products, venue and branding. Free promo images to start, and promo videos with no upfront cost: you pay what you feel they're worth.">
@@ -266,6 +266,9 @@ footer a{color:#8d8276}
 <script>
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const nv=performance.getEntriesByType('navigation')[0];
+if(nv&&nv.type==='reload'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);const top=()=>scrollTo({top:0,left:0,behavior:'instant'});top();addEventListener('load',top)}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
